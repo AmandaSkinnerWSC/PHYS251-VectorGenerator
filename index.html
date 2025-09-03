@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Random Vector Generator</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      margin-top: 50px;
+    }
+    #vectors {
+      margin-top: 20px;
+      padding: 15px;
+      border: 1px solid #ccc;
+      border-radius: 10px;
+      display: inline-block;
+      background: #f9f9f9;
+    }
+    button {
+      padding: 10px 20px;
+      font-size: 16px;
+      border-radius: 8px;
+      border: none;
+      background: #0077cc;
+      color: white;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #005fa3;
+    }
+  </style>
+</head>
+<body>
+  <h1>Random Vector Generator</h1>
+  <button onclick="generateVectors()">Generate 5 Random Vectors</button>
+  <div id="vectors"></div>
+
+  <script>
+    function angleToCardinal(angle) {
+      // Normalize angle 0–360
+      angle = (angle + 360) % 360;
+
+      if (angle === 0) return "East";
+      if (angle === 90) return "North";
+      if (angle === 180) return "West";
+      if (angle === 270) return "South";
+
+      if (angle > 0 && angle < 90) return `${angle.toFixed(1)}° North of East`;
+      if (angle > 90 && angle < 180) return `${(180 - angle).toFixed(1)}° West of North`;
+      if (angle > 180 && angle < 270) return `${(angle - 180).toFixed(1)}° South of West`;
+      if (angle > 270 && angle < 360) return `${(360 - angle).toFixed(1)}° East of South`;
+
+      return angle + "°";
+    }
+
+    function generateVectors() {
+      const container = document.getElementById("vectors");
+      container.innerHTML = ""; // clear old results
+
+      for (let i = 0; i < 5; i++) {
+        const length = Math.random() * 100;
+        const angle = Math.random() * 360;
+        const direction = angleToCardinal(angle);
+
+        const vector = document.createElement("p");
+        vector.textContent = `Vector ${i+1}: Length = ${length.toFixed(2)}, Direction = ${direction}`;
+        container.appendChild(vector);
+      }
+    }
+  </script>
+</body>
+</html>
